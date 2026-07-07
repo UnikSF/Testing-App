@@ -12,7 +12,6 @@ class ExpenseFormPage(BasePage):
         self.category_input = page.get_by_label("Category", exact=False)
         self.date_input = page.get_by_label("Date", exact=False)
         self.save_btn = page.get_by_role("button", name="Save")
-        self.cancel_btn = page.get_by_role("button", name="Cancel")
         self.form = page.locator("form, dialog, [role='dialog']")
         self.validation_error = page.locator("[data-testid='error'], .error-message, [role='alert']")
 
@@ -40,9 +39,6 @@ class ExpenseFormPage(BasePage):
     def submit(self):
         self.save_btn.click()
         self.page.wait_for_load_state("networkidle")
-
-    def cancel(self):
-        self.cancel_btn.click()
 
     def get_validation_error(self) -> str | None:
         if self.is_visible(self.validation_error, timeout=2000):

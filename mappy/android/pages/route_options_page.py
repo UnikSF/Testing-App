@@ -4,7 +4,6 @@ from .base_page import BasePage
 
 FASTEST_ROUTE    = (AppiumBy.XPATH, '//*[@text="Le plus rapide" or @text="Rapide"]')
 ECO_ROUTE        = (AppiumBy.XPATH, '//*[@text="Éco" or @text="Économique"]')
-NO_TOLL_ROUTE    = (AppiumBy.XPATH, '//*[@text="Sans péage"]')
 TOLL_PRICE       = (AppiumBy.ID, "com.mappy.app:id/toll_price")
 START_NAV_BTN    = (AppiumBy.XPATH, '//*[@text="Démarrer" or @text="Go"]')
 ROUTE_DISTANCE   = (AppiumBy.ID, "com.mappy.app:id/route_distance")
@@ -17,9 +16,6 @@ class RouteOptionsPage(BasePage):
 
     def select_eco_route(self):
         self.tap(ECO_ROUTE)
-
-    def select_no_toll_route(self):
-        self.tap(NO_TOLL_ROUTE)
 
     def get_toll_price(self) -> str | None:
         if self.is_visible(TOLL_PRICE, timeout=5):

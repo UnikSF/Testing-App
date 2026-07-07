@@ -8,14 +8,9 @@ from .base_page import BasePage
 class CookbookPage(BasePage):
     def __init__(self, page: Page):
         super().__init__(page)
-        self.model_search = page.get_by_placeholder("Search models", exact=False).or_(
-            page.get_by_role("searchbox")
-        )
         self.download_buttons = page.get_by_role("button", name="Download")
         self.serve_buttons = page.get_by_role("button", name="Serve")
         self.ollama_models = page.locator("[data-ollama='true'], [data-testid='ollama-model']")
-        self.download_progress = page.locator("[role='progressbar'], .progress-bar")
-        self.serve_status = page.locator("[data-testid='serve-status'], .serve-status")
 
     def navigate(self):
         self.page.get_by_role("link", name="Cookbook").or_(
@@ -31,11 +26,3 @@ class CookbookPage(BasePage):
         assert serve.is_visible(), "No Serve button visible — is Ollama running?"
         serve.click()
         self.page.wait_for_load_state("networkidle")
-
-    def is_download_in_progress(self) -> bool:
-        return self.is_visible(self.download_progress)
-
-    def get_serve_status_text(self) -> str:
-        if self.is_visible(self.serve_status, timeout=3000):
-            return self.get_text(self.serve_status)
-        return ""

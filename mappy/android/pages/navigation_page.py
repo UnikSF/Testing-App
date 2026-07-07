@@ -4,7 +4,6 @@ from .base_page import BasePage
 
 INSTRUCTION_BANNER = (AppiumBy.ID, "com.mappy.app:id/instruction_text")
 EXIT_NAV_BTN       = (AppiumBy.ACCESSIBILITY_ID, "Quitter la navigation")
-DISTANCE_TO_NEXT   = (AppiumBy.ID, "com.mappy.app:id/distance_to_maneuver")
 
 
 class NavigationPage(BasePage):
@@ -13,9 +12,6 @@ class NavigationPage(BasePage):
 
     def get_current_instruction(self) -> str:
         return self.get_text(INSTRUCTION_BANNER)
-
-    def get_distance_to_next_maneuver(self) -> str:
-        return self.get_text(DISTANCE_TO_NEXT)
 
     def exit_navigation(self):
         self.tap(EXIT_NAV_BTN)

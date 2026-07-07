@@ -5,7 +5,6 @@ from .base_page import BasePage
 SEARCH_INPUT    = (AppiumBy.ID, "com.mappy.app:id/search_input")
 FILTER_OPEN_NOW = (AppiumBy.XPATH, '//*[@text="Ouvert maintenant"]')
 RESULT_ITEM     = (AppiumBy.XPATH, '//android.widget.RecyclerView/android.view.ViewGroup')
-NO_RESULTS_MSG  = (AppiumBy.XPATH, '//*[@text="Aucun résultat"]')
 
 
 class SearchPage(BasePage):
@@ -23,6 +22,3 @@ class SearchPage(BasePage):
         results = self.get_results()
         assert results, "Aucun résultat de recherche trouvé"
         results[0].click()
-
-    def has_no_results(self):
-        return self.is_visible(NO_RESULTS_MSG, timeout=5)

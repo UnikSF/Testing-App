@@ -44,9 +44,6 @@ class ChatPage(BasePage):
             pass
         self.page.wait_for_load_state("networkidle", timeout=timeout)
 
-    def get_all_messages(self) -> list[str]:
-        return [msg.inner_text() for msg in self.chat_messages.all()]
-
     def get_last_message(self) -> str:
         msgs = self.chat_messages.all()
         return msgs[-1].inner_text() if msgs else ""

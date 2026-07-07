@@ -1,6 +1,5 @@
 import subprocess
 import time
-import requests
 import pytest
 from conftest import docker_skip, _is_ui_up
 
