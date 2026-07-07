@@ -1,7 +1,8 @@
 import subprocess
 import time
+import urllib.error
+import urllib.request
 import pytest
-import requests
 from playwright.sync_api import sync_playwright
 
 BASE_URL = "http://localhost:3000"
@@ -18,8 +19,11 @@ def _is_ui_up(url: str, timeout: int = 30) -> bool:
     deadline = time.time() + timeout
     while time.time() < deadline:
         try:
-            resp = requests.get(url, timeout=3)
-            if resp.status_code < 500:
+            with urllib.request.urlopen(url, timeout=3) as resp:
+                if resp.status < 500:
+                    return True
+        except urllib.error.HTTPError as e:
+            if e.code < 500:  # a 4xx still means the server is serving
                 return True
         except Exception:
             pass

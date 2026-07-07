@@ -5,13 +5,6 @@ class BasePage:
     def __init__(self, page: Page):
         self.page = page
 
-    def navigate(self, path: str = "/"):
-        self.page.goto(path)
-        self.page.wait_for_load_state("networkidle")
-
-    def click(self, locator: Locator):
-        locator.click()
-
     def fill(self, locator: Locator, value: str):
         locator.clear()
         locator.fill(value)

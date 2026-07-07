@@ -30,11 +30,3 @@ class DashboardPage(BasePage):
 
     def get_expense_by_description(self, description: str):
         return self.page.get_by_text(description, exact=False)
-
-    def navigate_to_budgets(self):
-        self.page.get_by_role("link", name="Budget").click()
-        self.page.wait_for_load_state("networkidle")
-
-    def navigate_to_settings(self):
-        self.page.get_by_role("link", name="Settings").click()
-        self.page.wait_for_load_state("networkidle")
